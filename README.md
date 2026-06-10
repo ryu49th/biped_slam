@@ -14,12 +14,11 @@ SLAM (Point-LIO) and elevation mapping come in later phases, once topics are ver
 
 ## 0. Network — already set, just bring up the NIC
 Lidar IP is **192.168.24.92** (subnet 192.168.24.0/24). Config is already filled in
-(`lidar_configs[].ip` = 192.168.24.92, host = 192.168.24.50 — matches the existing
-~/livox_ws setup).
+(`lidar_configs[].ip` = 192.168.24.92, host/Xavier = 192.168.24.10).
 
 Set the Xavier's wired NIC to the host IP on that subnet:
 ```bash
-sudo ip addr add 192.168.24.50/24 dev eth0   # must match host_net_info IPs in the config
+sudo ip addr add 192.168.24.10/24 dev eth0   # must match host_net_info IPs in the config
 sudo ip link set eth0 up
 ping 192.168.24.92                           # confirm the lidar answers before launching
 ```

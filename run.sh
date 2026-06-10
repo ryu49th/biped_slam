@@ -5,8 +5,11 @@ set -e
 
 IMAGE="biped-slam:humble"
 
-docker run -it --rm \
-    --runtime nvidia \
+# Phase 1 (driver only) needs NO GPU, so --runtime nvidia is omitted (it would
+# also hit the r32.7.1-container vs r32.4.4-host L4T mismatch). Add it back in
+# Phase 3 when GPU elevation mapping is introduced.
+# --network host is REQUIRED so the container can reach the Mid-360 on 192.168.24.x.
+sudo docker run -it --rm \
     --network host \
     --privileged \
     -v "$(pwd)/config:/ros2_ws/config:ro" \
